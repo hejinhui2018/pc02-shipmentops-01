@@ -2,6 +2,7 @@ FROM golang:1.23.12-bookworm
 
 ENV GOTOOLCHAIN=local
 ENV CGO_ENABLED=0
+ENV PATH="/usr/local/go/bin:${PATH}"
 
 WORKDIR /workspace
 COPY go.mod ./
