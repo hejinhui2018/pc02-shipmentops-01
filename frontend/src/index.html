@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShipmentOps</title>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main id="shipmentops-root" class="shell">
+      <section class="toolbar">
+        <div>
+          <h1>ShipmentOps</h1>
+          <p id="generated-at">--</p>
+        </div>
+        <button id="refresh" type="button">刷新</button>
+      </section>
+      <section class="metrics" id="metrics"></section>
+      <section class="lanes">
+        <article>
+          <h2>Open Shipments</h2>
+          <div id="open-list" class="list"></div>
+        </article>
+        <article>
+          <h2>Exceptions</h2>
+          <div id="exception-list" class="list"></div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
