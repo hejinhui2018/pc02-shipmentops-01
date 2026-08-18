@@ -56,8 +56,10 @@ func BuildPlan(shipment domain.Shipment, request domain.DispatchRequest) (Plan, 
 			plan.Warnings = append(plan.Warnings, "missing package: "+packageID)
 			continue
 		}
-		// BUG: expected packages that were never scanned are still considered loadable.
-		// The operation policy requires PackageScanned before loading.
+		if pkg.Status != domain.PackageScanned {
+			plan.Warnings = append(plan.Warnings, "package not scanned: "+packageID)
+			continue
+		}
 		plan.PackageIDs = append(plan.PackageIDs, packageID)
 		plan.TotalWeightGr += pkg.WeightGrams
 		destinations[pkg.Zone] = true
